@@ -1,6 +1,14 @@
 {
-  "checkedAt": "2026-11-29T18:17:56.662658+00:00",
+  "checkedAt": "2026-11-30T00:48:13.412104+00:00",
   "items": [
+    {
+      "title": "Два брата пропали без вести в Карасайском районе",
+      "href": "https://tengrinews.kz/kazakhstan_news/dva-brata-propali-bez-vesti-v-karasayskom-rayone-614152/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2026-11-29T21:55:59+00:00"
+    },
     {
       "title": "17-летнюю алматинку доставили в полицию после прямого эфира в TikTok",
       "href": "https://tengrinews.kz/kazakhstan_news/17-letnyuyu-almatinku-dostavili-politsiyu-pryamogo-efira-614149/",
@@ -26,28 +34,20 @@
       "publishedAt": "2026-11-29T15:26:58+00:00"
     },
     {
-      "title": "ЦИК озвучил явку на выборах депутатов маслихатов после закрытия участков",
-      "href": "https://tengrinews.kz/kazakhstan_news/yavka-tsik-1800-614136/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-11-29T15:24:50+00:00"
-    },
-    {
-      "title": "Новости дня | 29 ноября 2026 г. — вечерний выпуск",
-      "href": "https://ru.euronews.com/video/2026/11/29/novosti-dnya-29-noyabrya-2026-g-vechernij-vypusk",
+      "title": "В Албании второй день идут столкновения на протестах за отставку премьера Эди Рамы",
+      "href": "https://ru.euronews.com/video/2026/11/29/albania-clashes-continue-for-a-second-day-as-protesters-call-for-the-prime-ministers-resig",
       "category": "МИР · EURONEWS",
       "source": "EURONEWS",
       "region": "world",
-      "publishedAt": "2026-11-29T17:00:16+00:00"
+      "publishedAt": "2026-11-29T21:26:48+00:00"
     },
     {
-      "title": "Разгул стихии на тихоокеанском побережье: ливни затопили север Перу и сорвали голосование в Эквадоре",
-      "href": "https://ru.euronews.com/2026/11/29/razgul-stihii-na-tihookeanskom-poberezhe-livni-zatopili-sever-peru-i-sorvali-golosovanie",
+      "title": "Российские удары по Запорожью и Одессе: две женщины погибли, не менее десяти ранены",
+      "href": "https://ru.euronews.com/video/2026/11/29/ukraine-deadly-attacks-hit-residential-buildings-in-zaporizhzhia-and-odesa",
       "category": "МИР · EURONEWS",
       "source": "EURONEWS",
       "region": "world",
-      "publishedAt": "2026-11-29T13:31:26+00:00"
+      "publishedAt": "2026-11-29T20:19:59+00:00"
     }
   ],
   "live": true,
