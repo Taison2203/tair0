@@ -78,7 +78,7 @@ export function createDialogSnow(refresh) {
       if (front) {
         const bank = openDialogs.get(front);
         bank.age += delta;
-        const attached = narrow || !canPopover;
+        const attached = narrow || !canPopover || front.id === 'news-reader';
         if (!attached || reduced || bank.age >= (bank.nextPaint ?? 0)) {
           bank.nextPaint = bank.age + .12;
           const paper = Array.from(front.querySelectorAll(paperSelector)).find(element =>

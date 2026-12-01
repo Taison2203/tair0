@@ -1,5 +1,5 @@
-import { createDialogSnow } from './dialogSnow.js?v=2';
-import { paintSnowRim } from './snowRim.js';
+import { createDialogSnow } from './dialogSnow.js?v=3';
+import { clearSnowRim, paintSnowRim } from './snowRim.js';
 
 const surfacesSelector = '.book, .desk-file, .secret-note, .board-invitation, .news-button, .dispatch, .scanner, .clock, .shift-music';
 const snowColors = ['#edf7fc', '#c9e1ef', '#a8c5da'];
@@ -46,6 +46,9 @@ export function startSnowfall() {
     }
     surfaces = [];
     for (const element of desk.querySelectorAll(surfacesSelector)) {
+      // The newspaper moves into a modal on compact layouts. Only dialog snow owns it there.
+      if (element.closest('dialog') || !narrow.matches) clearSnowRim(element);
+      if (element.closest('dialog')) continue;
       const rect = element.getBoundingClientRect();
       if (!rect.width || !rect.height || rect.top < 0 || rect.top > height) continue;
       let bins = byElement.get(element);

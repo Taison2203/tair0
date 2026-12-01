@@ -1,5 +1,5 @@
-import { playWinterBells } from '../audio/winterBells.js';
-import { startSnowfall } from './snowfall.js?v=5';
+import { playJingle, playWinterBells } from '../audio/winterBells.js?v=jingle';
+import { startSnowfall } from './snowfall.js?v=6';
 
 export function decorateWinter() {
   const gust = startSnowfall();
@@ -53,8 +53,8 @@ export function initWinterSecrets(audio, language, gust) {
 }
 
 export function addWinterCard(audio, language) {
-  const journal = document.querySelector('.page--left');
-  if (!journal) return;
+  const footer = document.querySelector('.site-footer');
+  if (!footer) return;
   const card = document.createElement('details');
   card.className = 'winter-card';
   const flap = document.createElement('summary');
@@ -66,23 +66,24 @@ export function addWinterCard(audio, language) {
   message.textContent = english ? 'I left the lamp on. Safe travels home. — The night inspector' :
     'Лампу оставил включённой. Доброй дороги домой. — Ночной инспектор';
   const secret = document.createElement('button');
+  let replayAfter = 0;
+  function playCardTune() {
+    const context = audio.ctx;
+    if (audio.muted || context?.state !== 'running' || context.currentTime < replayAfter) return;
+    replayAfter = context.currentTime + 3.6;
+    playJingle(context, audio.sfxBus);
+  }
   secret.type = 'button';
   secret.className = 'winter-card__seal';
   secret.textContent = english ? 'Turn over the seal' : 'Перевернуть печать';
   secret.addEventListener('click', () => {
     message.textContent = english ? 'P.S. The supply office denies receiving three sacks of mandarins.' :
       'P. S. Отдел снабжения отрицает получение трёх мешков мандаринов.';
-    ring(audio);
+    playCardTune();
   }, { once: true });
   card.append(flap, greeting, message, secret);
   card.addEventListener('toggle', () => {
-    if (card.open) ring(audio);
+    if (card.open) playCardTune();
   });
-  const narrow = matchMedia('(max-width: 720px)');
-  const placeCard = () => {
-    if (narrow.matches) document.querySelector('.site-footer')?.prepend(card);
-    else journal.after(card);
-  };
-  narrow.addEventListener('change', placeCard);
-  placeCard();
+  footer.prepend(card);
 }
