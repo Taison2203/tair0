@@ -1,4 +1,5 @@
-import { createDialogSnow } from './dialogSnow.js';
+import { createDialogSnow } from './dialogSnow.js?v=2';
+import { paintSnowRim } from './snowRim.js';
 
 const surfacesSelector = '.book, .desk-file, .secret-note, .board-invitation, .news-button, .dispatch, .scanner, .clock, .shift-music';
 const snowColors = ['#edf7fc', '#c9e1ef', '#a8c5da'];
@@ -24,13 +25,17 @@ export function startSnowfall() {
   let width, height, frame = 0, last = 0, measureAt = 0, gustEnd = 0;
 
   function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
     const scale = Math.min(devicePixelRatio, narrow.matches ? 1 : 1.5);
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
+    const pixelWidth = Math.round(width * scale);
+    const pixelHeight = Math.round(height * scale);
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
+    }
     context.setTransform(scale, 0, 0, scale, 0, 0);
-    dialogSnow?.resize(width, height, scale);
+    dialogSnow?.resize(window.innerWidth, window.innerHeight, scale);
     measureAt = 0;
   }
 
@@ -50,7 +55,7 @@ export function startSnowfall() {
         bins = Array.from({ length: count }, () => randomBetween(book ? 2 : 1, book ? 5 : 3));
         byElement.set(element, bins);
       }
-      surfaces.push({ rect, bins });
+      surfaces.push({ element, rect, bins });
     }
     surfaces.sort((first, second) => first.rect.top - second.rect.top);
   }
@@ -67,8 +72,14 @@ export function startSnowfall() {
 
   function drawBanks(storm, delta) {
     context.globalAlpha = .89;
-    for (const { rect, bins } of surfaces) {
+    for (const { element, rect, bins } of surfaces) {
+      if (narrow.matches) {
+        const average = bins.reduce((total, depth) => total + depth, 0) / bins.length;
+        paintSnowRim(element, average);
+      }
       bins.forEach((depth, index) => {
+        if (!storm && depth > 3) bins[index] = Math.max(3, depth - delta * meltPerSecond);
+        if (narrow.matches) return;
         const left = rect.left + index * segmentWidth;
         const span = Math.min(segmentWidth, rect.right - left);
         const pixels = Math.round(depth);
@@ -77,7 +88,6 @@ export function startSnowfall() {
         context.fillRect(Math.round(left), Math.round(rect.top), span, 2);
         context.fillStyle = '#e2f1f7';
         context.fillRect(Math.round(left), Math.round(rect.top) - pixels, span, pixels + 1);
-        if (!storm && depth > 3) bins[index] = Math.max(3, depth - delta * meltPerSecond);
       });
     }
     context.globalAlpha = 1;
@@ -125,7 +135,7 @@ export function startSnowfall() {
       }
     }
     drawBanks(storm, reduced.matches ? 0 : delta);
-    dialogSnow?.draw(delta, reduced.matches, storm);
+    dialogSnow?.draw(delta, reduced.matches, storm, narrow.matches);
     if (!reduced.matches) frame = requestAnimationFrame(draw);
   }
 
@@ -137,7 +147,9 @@ export function startSnowfall() {
     }
   }
   addEventListener('resize', () => { resize(); refresh(); });
-  addEventListener('scroll', refresh, { passive: true });
+  addEventListener('scroll', () => {
+    if (!narrow.matches || reduced.matches) refresh();
+  }, { passive: true });
   document.addEventListener('visibilitychange', refresh);
   reduced.addEventListener('change', refresh);
   new MutationObserver(refresh).observe(document.body, { attributes: true, attributeFilter: ['data-phase'] });

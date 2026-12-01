@@ -1,5 +1,5 @@
 import { playWinterBells } from '../audio/winterBells.js';
-import { startSnowfall } from './snowfall.js?v=4';
+import { startSnowfall } from './snowfall.js?v=5';
 
 export function decorateWinter() {
   const gust = startSnowfall();
