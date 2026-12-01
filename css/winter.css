@@ -94,16 +94,32 @@ html[data-season] .has-snow-rim {
 }
 @keyframes garland-glow { from { opacity: .62; } to { opacity: 1; filter: drop-shadow(0 0 2px #eccc87); } }
 .winter-card {
-  width: max-content;
-  max-width: 100%;
-  margin: .5rem auto .85rem;
-  padding: .44rem .65rem;
+  width: min(360px, calc(100% - 28px));
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+}
+.winter-card::backdrop { background: #11180ed9; }
+.winter-card article, .winter-letter {
+  padding: .65rem .85rem;
   background: #d8caa0;
   color: #303421;
   border: 1px solid #947449;
   font-size: .72rem;
 }
-.winter-card summary { cursor: pointer; }
+.winter-card__seal + .winter-card__seal { margin-left: .5rem; }
+.winter-letter { display: block; margin: .5rem auto .85rem; cursor: pointer; }
+@media (min-width: 1000px) {
+  #desk { position: relative; }
+  #desk > .winter-letter {
+    position: absolute;
+    grid-area: 3 / 1;
+    inset: 0 auto auto 0;
+    margin: 0;
+    z-index: 21;
+  }
+}
 .winter-card strong { display: block; width: fit-content; color: #851d23; border: 2px solid; padding: .26rem; margin: .7rem 0; transform: rotate(-4deg); }
 .winter-card[open] strong { animation: winter-stamp .34s ease-out both; }
 .winter-card p { max-width: 28ch; margin: 0; }
