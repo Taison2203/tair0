@@ -9,7 +9,7 @@
     var wide = window.matchMedia
       ? window.matchMedia('(min-width: 640px)').matches
       : root.clientWidth >= 640;
-    intro.classList.toggle('brand-intro--mobile', !wide);
+    intro.classList.toggle('brand-intro--mobile', !wide && !tv);
   }
   selectIntro();
   if (tv) root.classList.add('entry-tv');

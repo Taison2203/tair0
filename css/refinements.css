@@ -106,3 +106,53 @@ button:disabled{cursor:wait}dialog{overscroll-behavior:contain}
 @media (min-width: 1000px) and (max-width: 1199px) {
   #desk > .site-footer { grid-column: 1; }
 }
+/* Portrait tablets keep the paper and the desk controls in separate rows. */
+@media (600px <= width < 1000px), (1000px <= width < 1200px) and (orientation: portrait) {
+  html:not(.entry-tv) #desk {
+    grid-template-columns: minmax(0, 1fr) 88px 48px;
+    grid-template-rows: auto auto minmax(480px, 1fr) auto auto;
+    gap: 16px 12px;
+    padding: 18px clamp(18px, 5vw, 60px) 72px;
+  }
+  html:not(.entry-tv) #desk > .desk-dispatches { grid-area: 1 / 1 / 2 / -1; width: 100%; }
+  html:not(.entry-tv) #desk > .news-button { grid-area: 2 / 1; display: flex; width: 100%; justify-self: stretch; }
+  html:not(.entry-tv) #desk > .desk-lamp { grid-area: 2 / 2; width: 80px; margin: 0; align-self: center; justify-self: center; }
+  html:not(.entry-tv) .desk-lamp__fixture { width: 72px; height: 56px; }
+  html:not(.entry-tv) .desk-lamp img { width: 100%; height: auto; }
+  html:not(.entry-tv) #desk > .mute { grid-area: 2 / 3; position: relative; inset: auto; justify-self: center; align-self: center; }
+  html:not(.entry-tv) #desk > .book { grid-area: 3 / 1 / 4 / -1; width: 100%; max-width: none; }
+  html:not(.entry-tv) .book > .page--left, html:not(.entry-tv) .book__rings { display: none; }
+  html:not(.entry-tv) .book > .page--right, html:not(.entry-tv) .book .page-turn { width: 100%; }
+  html:not(.entry-tv) .book .page-turn { left: 0; }
+  html:not(.entry-tv) #desk > .scanner { grid-area: 4 / 1 / 5 / -1; width: min(100%, 320px); justify-self: end; }
+  html:not(.entry-tv) #desk > .site-footer { grid-area: 5 / 1 / 6 / -1; }
+}
+@media (1000px <= width < 1200px) and (orientation: portrait) {
+  html:not(.entry-tv) .news-button { align-items: center; gap: 10px; padding: 12px; background: #ece7d5; color: var(--ink); }
+  html:not(.entry-tv) .news-button small { display: block; }
+  html:not(.entry-tv) .book__tabs { position: fixed; inset: auto 0 0; z-index: 45; flex-direction: row; gap: 0; background: var(--olive-d); }
+  html:not(.entry-tv) .book__tabs .tab { flex: 1; min-width: 0; width: auto; min-height: 48px; writing-mode: horizontal-tb; padding: 8px 4px; font-size: 10px; }
+}
+.entry-tv #desk > .news-button { display: none; }
+@media (max-width: 999px) {
+  .entry-tv #desk {
+    grid-template-columns: minmax(0, 1fr) clamp(145px, 25vw, 240px);
+    grid-template-rows: auto minmax(390px, 1fr) auto;
+    gap: 12px;
+    padding: 16px;
+  }
+  .entry-tv #desk > .desk-dispatches { grid-area: 1 / 1; width: 100%; }
+  .entry-tv #desk > .desk-lamp { grid-area: 1 / 2; width: 70px; margin: 0 40px 0 0; justify-self: end; }
+  .entry-tv .desk-lamp__fixture { width: 64px; height: 60px; }
+  .entry-tv .desk-lamp img { width: 100%; height: auto; }
+  .entry-tv #desk > .mute { position: fixed; inset: 12px 8px auto auto; }
+  .entry-tv #desk > .book { grid-area: 2 / 1; width: calc(100% - 32px); max-width: none; justify-self: start; }
+  .entry-tv .book > .page { display: block; width: 50%; padding: 12px 8px; }
+  .entry-tv .book .page-turn { left: 50%; width: 50%; }
+  .entry-tv .book__tabs { position: absolute; inset: 14px -30px auto auto; height: auto; padding: 0; flex-direction: column; gap: 4px; background: none; }
+  .entry-tv .book__tabs .tab { width: 30px; min-height: 0; padding: 6px 4px; writing-mode: vertical-rl; font-size: 8px; transform: none; }
+  .entry-tv #desk > .dispatch { grid-area: 2 / 2; }
+  .entry-tv #desk > .scanner { grid-area: 3 / 2; width: 100%; align-self: start; }
+  .entry-tv #desk > .site-footer { grid-area: 3 / 1; }
+  .entry-tv #desk > .winter-letter { grid-area: 4 / 1; justify-self: start; }
+}

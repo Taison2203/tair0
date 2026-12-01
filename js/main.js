@@ -15,7 +15,7 @@ import { initStartScreen } from './components/startScreen.js?v=entry-polish';
 import { initBook } from './components/book.js?v=winter-3';
 import { initDocuments } from './components/documents.js?v=winter-3';
 import { initReceipts } from './components/receipts.js?v=reception-20261119';
-import { initNews } from './components/news.js?v=desk-edition-1';
+import { initNews } from './components/news.js?v=responsive-3';
 import { initEzic, initPenalty } from './components/ezic.js?v=reception-20261119';
 import { bus } from './core/bus.js?v=reception-20261119';
 import { CONTENT } from './config/content.js?v=reception-20261119';
@@ -31,7 +31,7 @@ import { initSecrets } from './components/secrets.js?v=reception-20261119';
 import { initReactions } from './components/reactions.js?v=reception-20261119';
 import { playBrandSound } from './audio/brandSound.js?v=winter-1';
 import { getSeason } from './core/season.js?v=early-launch';
-import { addWinterCard, decorateWinter, initWinterSecrets } from './components/winter.js?v=letter-7';
+import { addWinterCard, decorateWinter, initWinterSecrets } from './components/winter.js?v=responsive-3';
 
 async function loadRequiredFonts() {
   if (!document.fonts?.load) return;

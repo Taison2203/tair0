@@ -82,17 +82,18 @@ export function initNews(audio) {
   if (!list || !refreshButton || !status || !updated) return;
 
   // Keep one live newspaper. On compact screens it moves into an accessible reader.
-  const compact = matchMedia('(max-width: 999px)');
+  const compact = matchMedia('(max-width: 999px), (max-width: 1199px) and (orientation: portrait)');
+  const usesReader = () => compact.matches && !document.documentElement.classList.contains('entry-tv');
   const desk = document.querySelector('#desk');
   function placeNewspaper() {
     if (!sheet || !reader || !desk) return;
     if (reader.open) reader.close();
-    (compact.matches ? reader : desk).append(sheet);
+    (usesReader() ? reader : desk).append(sheet);
   }
   placeNewspaper();
   compact.addEventListener('change', placeNewspaper);
   openButton?.addEventListener('click', () => {
-    if (!reader || reader.open || !compact.matches) return;
+    if (!reader || reader.open || !usesReader()) return;
     reader.showModal();
     audio?.play('paper');
     openButton.setAttribute('aria-expanded', 'true');
