@@ -1,3 +1,45 @@
+// Opening phrase of the traditional Jingle Bells chorus, written in beats.
+const jingle = [
+  [64, 1], [64, 1], [64, 2],
+  [64, 1], [64, 1], [64, 2],
+  [64, 1], [67, 1], [60, 1.5], [62, .5], [64, 3],
+];
+
+export function playJingle(context, destination) {
+  const beat = .245;
+  let time = context.currentTime + .015;
+  for (const [note, beats] of jingle) {
+    const lead = context.createOscillator();
+    const overtone = context.createOscillator();
+    const envelope = context.createGain();
+    const hz = 440 * 2 ** ((note - 69) / 12);
+    const end = time + Math.min(.48, beats * beat * .88);
+    lead.type = 'triangle';
+    lead.frequency.value = hz;
+    overtone.type = 'sine';
+    overtone.frequency.value = hz * 3.01;
+    const shimmer = context.createGain();
+    shimmer.gain.setValueAtTime(.36, time);
+    shimmer.gain.exponentialRampToValueAtTime(.001, Math.min(end, time + .11));
+    envelope.gain.setValueAtTime(.0001, time);
+    envelope.gain.exponentialRampToValueAtTime(.14, time + .012);
+    envelope.gain.exponentialRampToValueAtTime(.0001, end);
+    lead.connect(envelope).connect(destination);
+    overtone.connect(shimmer).connect(envelope);
+    lead.onended = () => {
+      lead.disconnect();
+      overtone.disconnect();
+      shimmer.disconnect();
+      envelope.disconnect();
+    };
+    lead.start(time);
+    overtone.start(time);
+    lead.stop(end);
+    overtone.stop(end);
+    time += beats * beat;
+  }
+}
+
 const tunes = {
   desktop: [[1.13, 523, .55], [1.28, 659, .55], [1.73, 784, .58], [2.58, 392, 1], [2.68, 523, .87], [2.76, 659, .74]],
   mobile: [[.21, 523, .52], [.43, 659, .49], [.71, 784, .58], [1.10, 1047, .72], [1.32, 784, .62]],

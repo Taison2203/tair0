@@ -20,10 +20,8 @@
   background: transparent;
   pointer-events: none;
 }
-@supports not selector(:popover-open) {
-  html[data-season] .has-snow-rim {
-    box-shadow: 0 calc(-1 * var(--snow-depth)) 0 #e2f1f7, var(--snow-original-shadow);
-  }
+html[data-season] .has-snow-rim {
+  box-shadow: 0 calc(-1 * var(--snow-depth)) 0 #e2f1f7, var(--snow-original-shadow);
 }
 .winter-secret:not(:empty) {
   position: fixed;
@@ -96,12 +94,9 @@
 }
 @keyframes garland-glow { from { opacity: .62; } to { opacity: 1; filter: drop-shadow(0 0 2px #eccc87); } }
 .winter-card {
-  position: absolute;
-  z-index: 3;
-  left: 4%;
-  bottom: 5%;
   width: max-content;
-  max-width: 41%;
+  max-width: 100%;
+  margin: .5rem auto .85rem;
   padding: .44rem .65rem;
   background: #d8caa0;
   color: #303421;
@@ -115,10 +110,6 @@
 @keyframes winter-stamp { from { transform: scale(1.25) rotate(-4deg); opacity: 0; } }
 @media (max-width: 720px) {
   .winter-snow { height: 100lvh; }
-  html[data-season] .has-snow-rim {
-    box-shadow: 0 calc(-1 * var(--snow-depth)) 0 #e2f1f7, var(--snow-original-shadow);
-  }
-  .winter-card { position: relative; left: auto; bottom: auto; max-width: 100%; margin: .5rem auto .85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .winter-card[open] strong,
