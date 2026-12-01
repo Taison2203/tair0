@@ -99,8 +99,9 @@ export function addWinterCard(audio, language) {
     card.showModal();
     playCardTune();
   });
-  const desktop = matchMedia('(min-width: 1000px)');
-  const placeLetter = () => (desktop.matches ? desk : footer).prepend(flap);
-  desktop.addEventListener('change', placeLetter);
+  const compact = matchMedia('(max-width: 999px), (max-width: 1199px) and (orientation: portrait)');
+  const placeLetter = () => (compact.matches && !document.documentElement.classList.contains('entry-tv')
+    ? footer : desk).prepend(flap);
+  compact.addEventListener('change', placeLetter);
   placeLetter();
 }
