@@ -54,14 +54,20 @@ export function initWinterSecrets(audio, language, gust) {
 
 export function addWinterCard(audio, language) {
   const footer = document.querySelector('.site-footer');
-  if (!footer) return;
-  const card = document.createElement('details');
+  const desk = document.querySelector('#desk');
+  if (!footer || !desk) return;
+  const card = document.createElement('dialog');
   card.className = 'winter-card';
-  const flap = document.createElement('summary');
+  const paper = document.createElement('article');
+  const flap = document.createElement('button');
+  flap.type = 'button';
+  flap.className = 'winter-letter';
+  flap.setAttribute('aria-haspopup', 'dialog');
   const greeting = document.createElement('strong');
   const message = document.createElement('p');
   const english = language === 'en';
   flap.textContent = english ? 'Letter for the next shift' : 'Письмо следующей смене';
+  card.setAttribute('aria-label', flap.textContent);
   greeting.textContent = english ? 'HAPPY NEW YEAR!' : 'С НОВЫМ ГОДОМ!';
   message.textContent = english ? 'I left the lamp on. Safe travels home. — The night inspector' :
     'Лампу оставил включённой. Доброй дороги домой. — Ночной инспектор';
@@ -81,9 +87,20 @@ export function addWinterCard(audio, language) {
       'P. S. Отдел снабжения отрицает получение трёх мешков мандаринов.';
     playCardTune();
   }, { once: true });
-  card.append(flap, greeting, message, secret);
-  card.addEventListener('toggle', () => {
-    if (card.open) playCardTune();
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'winter-card__seal';
+  close.textContent = english ? 'Close' : 'Закрыть';
+  close.addEventListener('click', () => card.close());
+  paper.append(greeting, message, secret, close);
+  card.append(paper);
+  desk.append(card);
+  flap.addEventListener('click', () => {
+    card.showModal();
+    playCardTune();
   });
-  footer.prepend(card);
+  const desktop = matchMedia('(min-width: 1000px)');
+  const placeLetter = () => (desktop.matches ? desk : footer).prepend(flap);
+  desktop.addEventListener('change', placeLetter);
+  placeLetter();
 }
