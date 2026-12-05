@@ -1,6 +1,30 @@
 {
-  "checkedAt": "2026-12-04T17:26:01.642486+00:00",
+  "checkedAt": "2026-12-05T00:11:17.704128+00:00",
   "items": [
+    {
+      "title": "Умер композитор Ральф Зигель - автор легендарных хитов Moskau и Dschinghis Khan",
+      "href": "https://tengrinews.kz/curious/umer-kompozitor-ralf-zigel-avtor-legendarnyih-hitov-moskau-614607/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2026-12-04T23:48:30+00:00"
+    },
+    {
+      "title": "Пожар вспыхнул в высотном доме в Алматы - спасатели эвакуировали более 60 человек",
+      "href": "https://tengrinews.kz/kazakhstan_news/pojar-vspyihnul-vyisotnom-dome-almatyi-spasateli-rabotali-614602/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2026-12-04T18:42:00+00:00"
+    },
+    {
+      "title": "На юге и востоке страны закрыты участки автодорог из-за непогоды",
+      "href": "https://tengrinews.kz/autonews/yuge-vostoke-stranyi-zakryityi-uchastki-avtodorog-iz-za-614597/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2026-12-04T17:48:00+00:00"
+    },
     {
       "title": "Комиссия по ценным бумагам США обвинила Freedom, Турлов ответил: что происходит",
       "href": "https://tengrinews.kz/kazakhstan_news/komissiya-tsennyim-bumagam-ssha-obvinila-freedom-turlov-614598/",
@@ -10,28 +34,12 @@
       "publishedAt": "2026-12-04T17:04:22+00:00"
     },
     {
-      "title": "Метель, гололёд и туман: штормовые предупреждения объявлены на большей части Казахстана",
-      "href": "https://tengrinews.kz/kazakhstan_news/metel-golold-tuman-shtormovyie-preduprejdeniya-obyyavlenyi-614593/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-12-04T16:30:00+00:00"
-    },
-    {
-      "title": "Азиатский волонтерский центр откроется в Астане",
-      "href": "https://tengrinews.kz/kazakhstan_news/aziatskiy-volonterskiy-tsentr-otkroetsya-v-astane-614596/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-12-04T15:42:04+00:00"
-    },
-    {
-      "title": "В Казахстане разрабатывается Национальная концепция развития волонтерства до 2030 года",
-      "href": "https://tengrinews.kz/kazakhstan_news/tokaev-napravil-napravil-videoobraschenie-uchastnikam-614595/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-12-04T15:31:47+00:00"
+      "title": "Переговоры в обход МЕРКОСУР? Бразилия и Аргентина спорят о будущем блока",
+      "href": "https://ru.euronews.com/2026/12/04/mercosur-deep-divisions-es-team",
+      "category": "МИР · EURONEWS",
+      "source": "EURONEWS",
+      "region": "world",
+      "publishedAt": "2026-12-04T19:22:43+00:00"
     },
     {
       "title": "Айзенкот на следующей неделе представит новое правительство Израиля без Нетаньяху",
@@ -40,14 +48,6 @@
       "source": "EURONEWS",
       "region": "world",
       "publishedAt": "2026-12-04T17:23:31+00:00"
-    },
-    {
-      "title": "Новости дня | 4 декабря 2026 г. — вечерний выпуск",
-      "href": "https://ru.euronews.com/video/2026/12/04/novosti-dnya-4-dekabrya-2026-g-vechernij-vypusk",
-      "category": "МИР · EURONEWS",
-      "source": "EURONEWS",
-      "region": "world",
-      "publishedAt": "2026-12-04T17:00:16+00:00"
     }
   ],
   "live": true,
