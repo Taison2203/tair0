@@ -1,6 +1,30 @@
 {
-  "checkedAt": "2026-12-19T15:53:06.911185+00:00",
+  "checkedAt": "2026-12-19T19:48:58.904637+00:00",
   "items": [
+    {
+      "title": "В Алматы демонтируют недавно установленную скульптуру “Өрлеу“",
+      "href": "https://tengrinews.kz/kazakhstan_news/almatyi-demontiruyut-nedavno-ustanovlennuyu-skulputru-orleu-615597/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2026-12-19T18:43:00+00:00"
+    },
+    {
+      "title": "На западе Казахстана из-за погодных условий закрыты участки автодороги",
+      "href": "https://tengrinews.kz/autonews/zapade-kazahstana-iz-za-pogodnyih-usloviy-zakryityi-uchastki-615594/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2026-12-19T17:48:00+00:00"
+    },
+    {
+      "title": "По всему Казахстану объявлены штормовые предупреждения",
+      "href": "https://tengrinews.kz/kazakhstan_news/po-vsemu-kazahstanu-obyyavlenyi-shtormovyie-preduprejdeniya-615589/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2026-12-19T16:50:00+00:00"
+    },
     {
       "title": "Бесплатная раздача косметики обернулась давкой и хаосом в Актау",
       "href": "https://tengrinews.kz/kazakhstan_news/besplatnaya-razdacha-kosmetiki-obernulas-davkoy-haosom-aktau-615586/",
@@ -10,44 +34,20 @@
       "publishedAt": "2026-12-19T14:23:38+00:00"
     },
     {
-      "title": "В Казахстане снизили ставки налога на старые автомобили",
-      "href": "https://tengrinews.kz/autonews/v-kazahstane-snizili-stavki-naloga-na-staryie-avtomobili-615585/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-12-19T13:29:54+00:00"
-    },
-    {
-      "title": "В Алматы по реке сошла шуга и затопила кладбище",
-      "href": "https://tengrinews.kz/kazakhstan_news/v-almatyi-po-reke-soshla-shuga-i-zatopila-kladbische-615583/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-12-19T12:39:59+00:00"
-    },
-    {
-      "title": "В Алматы рабочие полтора года не могут получить зарплату",
-      "href": "https://tengrinews.kz/kazakhstan_news/v-almatyi-rabochie-poltora-goda-ne-mogut-poluchit-zarplatu-615582/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-12-19T11:33:03+00:00"
-    },
-    {
-      "title": "Новости дня | 19 декабря 2026 г. — дневной выпуск",
-      "href": "https://ru.euronews.com/video/2026/12/19/novosti-dnya-19-dekabrya-2026-g-dnevnoj-vypusk",
+      "title": "Новости дня | 19 декабря 2026 г. — вечерний выпуск",
+      "href": "https://ru.euronews.com/video/2026/12/19/novosti-dnya-19-dekabrya-2026-g-vechernij-vypusk",
       "category": "МИР · EURONEWS",
       "source": "EURONEWS",
       "region": "world",
-      "publishedAt": "2026-12-19T11:00:33+00:00"
+      "publishedAt": "2026-12-19T17:00:16+00:00"
     },
     {
-      "title": "Трамп заявил, что рассчитывает встретиться с Ким Чен Ыном в следующем году",
-      "href": "https://ru.euronews.com/2026/12/19/trump-kim-possible-meeting-south-korea",
+      "title": "Трамп пригрозил вывести войска США из Южной Кореи из‑за торгового дисбаланса и расходов на оборону",
+      "href": "https://ru.euronews.com/2026/12/19/usa-south-korea-trade-army",
       "category": "МИР · EURONEWS",
       "source": "EURONEWS",
       "region": "world",
-      "publishedAt": "2026-12-19T08:27:11+00:00"
+      "publishedAt": "2026-12-19T16:23:11+00:00"
     }
   ],
   "live": true,
