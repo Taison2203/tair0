@@ -1,6 +1,22 @@
 {
-  "checkedAt": "2026-12-23T15:45:55.670950+00:00",
+  "checkedAt": "2026-12-23T20:54:53.418651+00:00",
   "items": [
+    {
+      "title": "Совершенный в 2017 году угон автомобиля раскрыли в Акмолинской области",
+      "href": "https://tengrinews.kz/kazakhstan_news/sovershennyiy-2017-godu-ugon-avtomobilya-raskryili-615915/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2026-12-23T20:49:52+00:00"
+    },
+    {
+      "title": "Пассажирки устроили потасовку в вагоне метро в Алматы",
+      "href": "https://tengrinews.kz/kazakhstan_news/passajirki-ustroili-potasovku-v-vagone-metro-v-almatyi-615913/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2026-12-23T20:00:56+00:00"
+    },
     {
       "title": "В ЗКО создали цифровую карту для борьбы с наркоправонарушениями",
       "href": "https://tengrinews.kz/kazakhstan_news/zko-sozdali-tsifrovuyu-kartu-borbyi-narkopravonarusheniyami-615909/",
@@ -18,20 +34,12 @@
       "publishedAt": "2026-12-23T14:58:30+00:00"
     },
     {
-      "title": "Экс-аким вернулся на госслужбу после скандальной отставки: объяснение министерства",
-      "href": "https://tengrinews.kz/kazakhstan_news/eks-akim-vernulsya-gosslujbu-skandalnoy-otstavki-obyyasnenie-615908/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-12-23T14:36:45+00:00"
-    },
-    {
-      "title": "Суперлуние увидят жители Казахстана — во сколько смотреть на небо 24 декабря",
-      "href": "https://tengrinews.kz/curious/superlunie-uvidyat-jiteli-kazahstana-skolko-smotret-nebo-24-615903/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-12-23T14:30:40+00:00"
+      "title": "Новости дня | 23 декабря 2026 г. — вечерний выпуск",
+      "href": "https://ru.euronews.com/video/2026/12/23/novosti-dnya-23-dekabrya-2026-g-vechernij-vypusk",
+      "category": "МИР · EURONEWS",
+      "source": "EURONEWS",
+      "region": "world",
+      "publishedAt": "2026-12-23T17:00:16+00:00"
     },
     {
       "title": "Пакистан нанёс авиаудары по Афганистану: стороны разошлись в данных о жертвах",
@@ -40,14 +48,6 @@
       "source": "EURONEWS",
       "region": "world",
       "publishedAt": "2026-12-23T13:53:46+00:00"
-    },
-    {
-      "title": "США одобрили продажу Саудовской Аравии систем оповещения о ракетах",
-      "href": "https://ru.euronews.com/2026/12/23/us-saudi-warning-system",
-      "category": "МИР · EURONEWS",
-      "source": "EURONEWS",
-      "region": "world",
-      "publishedAt": "2026-12-23T13:01:42+00:00"
     }
   ],
   "live": true,
