@@ -1,4 +1,4 @@
-import { createDialogSnow } from './dialogSnow.js?v=3';
+import { createDialogSnow } from './dialogSnow.js?v=4';
 import { clearSnowRim, paintSnowRim } from './snowRim.js';
 
 const surfacesSelector = '.book, .desk-file, .secret-note, .board-invitation, .news-button, .dispatch, .scanner, .clock, .shift-music';

@@ -3,7 +3,7 @@ import { clearSnowRim, paintSnowRim } from './snowRim.js';
 const segmentWidth = 11;
 const colors = ['#edf7fc', '#c9e1ef', '#a8c5da'];
 const random = (min, max) => min + Math.random() * (max - min);
-const paperSelector = ':scope > :is(article, .noticeboard, .dispatch, .visitor-guide__paper, .capture-shield__order), :scope > .contact-desk > :is(.request, .submission-result)';
+const paperSelector = ':scope > :is(article, .noticeboard, .dispatch, .inspection, .visitor-guide__paper, .capture-shield__order), :scope > .contact-desk > :is(.request, .submission-result)';
 
 export function createDialogSnow(refresh) {
   const canvas = document.createElement('canvas');
@@ -78,7 +78,7 @@ export function createDialogSnow(refresh) {
       if (front) {
         const bank = openDialogs.get(front);
         bank.age += delta;
-        const attached = narrow || !canPopover || front.id === 'news-reader';
+        const attached = narrow || !canPopover || front.matches('#news-reader, #doc-inspection');
         if (!attached || reduced || bank.age >= (bank.nextPaint ?? 0)) {
           bank.nextPaint = bank.age + .12;
           const paper = Array.from(front.querySelectorAll(paperSelector)).find(element =>
