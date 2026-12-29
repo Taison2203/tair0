@@ -26,11 +26,24 @@
     fallback.querySelector('a').focus();
   }
   var deadline = window.setTimeout(showFallback, 7500);
+  function arm(delay) {
+    window.clearTimeout(deadline);
+    deadline = window.setTimeout(showFallback, delay);
+  }
   var controller = window.portfolioEntry = {
     failed: false,
     selectIntro: selectIntro,
     fallback: showFallback,
-    loadingShift: function () { deadline = window.setTimeout(showFallback, 12000); },
+    // The module network wait and the intro have separate time budgets.
+    starting: function () { arm(7500); },
+    resume: function (screen) {
+      if (!controller.failed) return;
+      document.getElementById('compatible-portfolio').hidden = true;
+      document.getElementById('desk').hidden = false;
+      document.getElementById(screen).hidden = false;
+      controller.failed = false;
+    },
+    loadingShift: function () { arm(12000); },
     ready: function () { window.clearTimeout(deadline); }
   };
 

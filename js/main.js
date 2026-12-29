@@ -54,9 +54,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   initCaptureProtection(audio);
   const intro = document.querySelector('#brand-intro');
   const entry = window.portfolioEntry;
-  if (entry?.failed) return;
+  entry?.starting?.();
   entry?.selectIntro();
-  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = !entry?.failed && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (motion) {
     const languageScreen = document.querySelector('#language-screen');
     const desktop = !intro.classList.contains('brand-intro--mobile');
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
   intro.hidden = true;
-  if (entry?.failed) return;
+  entry?.resume?.('language-screen');
   const selectedLanguage = chooseLanguage();
   entry?.ready();
   await selectedLanguage;
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initPenalty({ audio, isShiftActive: () => document.body.dataset.phase === 'shift' });
 
     startScreen.updateProgress(1);
-    if (entry?.failed) return;
+    entry?.resume?.('start-screen');
     startScreen.setReady();
     entry?.ready();
     document.body.dataset.phase = 'ready';
