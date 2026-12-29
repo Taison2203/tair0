@@ -1,14 +1,15 @@
 /** Public noticeboard and a Telegram-approved owner desk. No credentials persist in storage. */
 import { getLanguage, getLocale } from '../core/i18n.js?v=reception-20261119';
-import { createReaction, observeView, releaseReactions } from './reactions.js?v=reception-20261119';
+import { createReaction, observeView, releaseReactions } from './reactions.js?v=privacy-1';
+import { API_ORIGIN as API, canUsePrivateActions, telegramPass } from '../core/api.js?v=privacy-1';
 import { createOwnerMusic } from './ownerMusic.js?v=archive-phrase-1';
-const API='https://tair-portfolio-api.q5yhpcm78q.chatgpt.site';
 const words=(ru,en)=>getLanguage()==='en'?en:ru;
 const node=(tag,props={},...children)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(props))if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k==='onClick')e.addEventListener('click',v);else e.setAttribute(k,v);for(const c of children)e.append(c);return e;};
 export function initBoard(audio,music){
   let session='',login=null,pollTimer=null,busy=false,editing=null,fileId=null,posts=[],opener=null,showArchive=false;
   let stopViews=[];
   let listRevision=0, loginRevision=0;
+  let sessionDeadline=0, expiryTimer;
   let musicShelf;
   const dialog=node('dialog',{class:'noticeboard-dialog','aria-labelledby':'noticeboard-title','data-no-translate':''});
   const close=node('button',{type:'button',class:'board-close',text:words('ЗАКРЫТЬ','CLOSE'),onClick:()=>dialog.close()});
@@ -18,6 +19,7 @@ export function initBoard(audio,music){
   const status=node('p',{class:'board-status',role:'status','aria-live':'polite'});
   const list=node('div',{class:'board-posts'});
   const owner=node('button',{type:'button',class:'board-tool','aria-controls':'board-owner','aria-expanded':'false',text:words('Вход владельца','Owner sign-in'),onClick:()=>{setPanelOpen(panel.hidden);if(!panel.hidden)panel.scrollIntoView({block:'nearest'});}});
+  owner.hidden=!canUsePrivateActions();
   const refresh=node('button',{type:'button',class:'board-tool',text:words('Обновить','Refresh'),onClick:()=>loadPosts()});
   const archive=node('button',{type:'button',class:'board-tool',hidden:'',text:words('Архив записей','Archived notices'),onClick:()=>{showArchive=!showArchive;archive.textContent=showArchive?words('Вернуться к записям','Back to notices'):words('Архив записей','Archived notices');render();}});
   const panel=node('section',{class:'board-owner',id:'board-owner',hidden:'','aria-label':words('Кабинет владельца','Owner desk')});
@@ -49,8 +51,10 @@ export function initBoard(audio,music){
   const openButton=node('button',{type:'button',class:'board-invitation','aria-haspopup':'dialog',onClick:open},node('span',{class:'board-invitation__pin','aria-hidden':'true'}),node('span',{class:'board-invitation__title',text:words('ДОСКА ОБЪЯВЛЕНИЙ','NOTICEBOARD')}),node('span',{class:'board-invitation__description',text:words('Заметки и обновления Таира · открыть','Tair’s notes and updates · open')}));
   document.querySelector('.desk-dispatches').append(openButton);
   async function request(path,options={},token=session){
+    if(path.startsWith('/api/admin/')&&!canUsePrivateActions())throw Error(words('Откройте сайт напрямую.','Open the site directly.'));
+    if(token && token===session && expireSession())throw Error(words('Сессия истекла.','Session expired.'));
     const headers=new Headers(options.headers);if(token)headers.set('Authorization','Bearer '+token);
-    let r;try{r=await fetch(API+path,{...options,headers,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(25000)});}catch{throw Error(words('Нет связи с приёмной. Проверьте интернет и повторите позже.','Could not reach the reception. Check your connection and try later.'));}
+    let r;try{r=await fetch(API+path,{...options,headers,credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(25000)});}catch{throw Error(words('Нет связи с приёмной. Проверьте интернет и повторите позже.','Could not reach the reception. Check your connection and try later.'));}
     const data=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401&&session&&token===session){clearOwnerState();if(dialog.open)void loadPosts();}throw Object.assign(Error(data.message||words('Сервис временно недоступен. Повторите позже.','Service unavailable. Try again later.')),{status:r.status});}return data;
   }
   function message(text){status.textContent=text;}
@@ -72,7 +76,7 @@ export function initBoard(audio,music){
       const card=node('article',{class:'board-post'+(p.pinned?' is-pinned':'')});
       card.append(node('span',{class:'board-post__pin','aria-hidden':'true'}),node('p',{class:'board-post__meta',text:(session&&!p.published?words('ЧЕРНОВИК · ','DRAFT · '):p.pinned?words('ЗАКРЕПЛЕНО · ','PINNED · '):'')+new Intl.DateTimeFormat(getLocale(),{dateStyle:'medium'}).format(new Date(p.created_at))}),node('h3',{text:p.title}),node('p',{class:'board-post__body',text:p.body}));
       const fid=p.fileId||p.file_id;
-      if(fid&&(!session||p.published)){
+      if(/^[a-f0-9]{32}$/.test(fid||'')&&(!session||p.published)){
         const href=API+'/api/board/files/'+fid;
         const image=p.fileMime?.startsWith('image/');
         const a=node('a',{href:image?'/photo/?'+encodeURIComponent(fid):href,target:'_blank',rel:'noopener noreferrer',class:'board-attachment'});
@@ -94,9 +98,16 @@ export function initBoard(audio,music){
     const box=node('div',{class:'board-confirm'},node('p',{text:words('Снять запись с доски? Её можно будет восстановить из архива.','Remove this notice from the board? You can restore it from the archive.')}),node('button',{type:'button',class:'board-tool board-tool--danger',text:words('Да, в архив','Yes, archive'),onClick:async()=>{try{await request('/api/admin/posts/'+p.id,{method:'DELETE'});if(editing===p.id)resetEditor();audio.play('paper');await loadPosts();}catch(e){message(e.message);}}}),node('button',{type:'button',class:'board-tool',text:words('Отмена','Cancel'),onClick:()=>box.remove()}));card.append(box);
   }
   function setPanelOpen(open){panel.hidden=!open;owner.setAttribute('aria-expanded',String(open));if(!open)musicShelf?.stop();}
-  function edit(p){editing=p.id;fileId=p.file_id||p.fileId||null;title.value=p.title;body.value=p.body;published.checked=Boolean(p.published);pinned.checked=Boolean(p.pinned);file.value='';fileStatus.textContent=p.fileName||words('Без вложения','No attachment');editorTitle.textContent=words('ИЗМЕНИТЬ ЗАПИСЬ','EDIT NOTICE');setPanelOpen(true);form.scrollIntoView({block:'start'});title.focus({preventScroll:true});}
+  function edit(p){editing=p.id;fileId=p.file_id||p.fileId||null;title.value=p.title;body.value=p.body;published.checked=Boolean(p.published);pinned.checked=Boolean(p.pinned);file.value='';fileStatus.textContent=fileId?words('Вложение сохранено','Attachment saved'):words('Без вложения','No attachment');editorTitle.textContent=words('ИЗМЕНИТЬ ЗАПИСЬ','EDIT NOTICE');setPanelOpen(true);form.scrollIntoView({block:'start'});title.focus({preventScroll:true});}
   function resetEditor(){editing=null;fileId=null;form.reset();fileStatus.textContent='';editorTitle.textContent=words('НОВАЯ ЗАПИСЬ','NEW NOTICE');}
+  function expireSession(){
+    if(!session||Date.now()<sessionDeadline)return false;
+    clearOwnerState();
+    if(dialog.open)void loadPosts();
+    return true;
+  }
   function clearOwnerState(event){
+    sessionDeadline=0;clearTimeout(expiryTimer);receipt.hidden=true;receipt.textContent='';
     loginRevision++;listRevision++;
     session='';login=null;clearTimeout(pollTimer);posts=[];showArchive=false;
     musicShelf?.stop({resume:event?.type!=='pagehide'});
@@ -111,7 +122,15 @@ export function initBoard(audio,music){
   async function startLogin(){
     if(busy)return;busy=true;loginButton.disabled=true;clearTimeout(pollTimer);telegram.hidden=true;check.hidden=true;loginStatus.textContent=words('Готовим новый пропуск…','Preparing a new pass…');
     const revision=++loginRevision;
-    try{const pass=await request('/api/admin/login',{method:'POST'},'');if(revision!==loginRevision)return;login=pass;login.deadline=Date.now()+pass.expiresIn*1000;loginStatus.textContent=words('Сверьте код в боте: ','Match this code in the bot: ')+login.confirmationCode;telegram.href=login.url;telegram.hidden=false;check.hidden=false;check.disabled=false;pollTimer=setTimeout(checkLogin,5000);}catch(e){if(revision===loginRevision){loginStatus.textContent=e.message;loginButton.disabled=false;}}finally{if(revision===loginRevision)busy=false;}
+    try{
+      const pass=await request('/api/admin/login',{method:'POST'},'');
+      if(revision!==loginRevision)return;
+      if(!/^[a-f0-9]{64}$/.test(pass.requestToken)||!/^[A-F0-9]{6}$/.test(pass.confirmationCode))throw Error(words('Неверный пропуск.','Invalid pass.'));
+      telegram.href=telegramPass(pass,'admin');
+      login={requestToken:pass.requestToken,deadline:Date.now()+pass.expiresIn*1000};
+      loginStatus.textContent=words('Сверьте код в боте: ','Match this code in the bot: ')+pass.confirmationCode;
+      telegram.hidden=false;check.hidden=false;check.disabled=false;pollTimer=setTimeout(checkLogin,5000);
+    }catch(e){if(revision===loginRevision){loginStatus.textContent=e.message;loginButton.disabled=false;}}finally{if(revision===loginRevision)busy=false;}
   }
   async function checkLogin(){
     if(!login||busy)return;clearTimeout(pollTimer);
@@ -120,14 +139,29 @@ export function initBoard(audio,music){
     busy=true;check.disabled=true;
     const revision=loginRevision;
     try{const data=await request('/api/admin/login/status',{},login.requestToken);if(revision!==loginRevision)return;if(data.status==='approved'){
+      if(!/^[a-f0-9]{64}$/.test(data.sessionToken)||!Number.isSafeInteger(data.expiresIn)||data.expiresIn<=0)throw Error(words('Неверный пропуск.','Invalid pass.'));
+      const lifetime=Math.min(data.expiresIn,28800)*1000;
+      sessionDeadline=Date.now()+lifetime;expiryTimer=setTimeout(expireSession,lifetime);
       session=data.sessionToken;login=null;loginBox.hidden=true;form.hidden=false;archive.hidden=false;
+      telegram.removeAttribute('href');telegram.hidden=true;loginStatus.textContent='';
       owner.textContent=words('Кабинет владельца','Owner desk');
       if(music){musicShelf=createOwnerMusic(music);form.before(musicShelf.element);}
       resetEditor();audio.play('linkVerified');await loadPosts();return;
     }}catch(e){if(revision===loginRevision){loginStatus.textContent=e.message;if(e.status===401){login=null;loginButton.disabled=false;telegram.hidden=true;telegram.removeAttribute('href');check.hidden=true;}}}
     finally{if(revision===loginRevision){busy=false;check.disabled=false;if(login&&dialog.open&&!document.hidden)pollTimer=setTimeout(checkLogin,5000);}}
   }
-  async function logout(){const token=session;clearOwnerState();owner.focus();const reload=loadPosts();try{await request('/api/admin/logout',{method:'POST'},token);}catch{}await reload;}
+  async function logout(){
+    const token=session;clearOwnerState();owner.focus();
+    const reload=loadPosts();
+    try{await request('/api/admin/logout',{method:'POST'},token);}
+    catch(e){
+      if(e.status!==401){
+        await reload;
+        if(!session)message(words('Кабинет закрыт на устройстве. Сервер не подтвердил выход. Завершите все входы через бота.','Signed out on this device. Server sign-out unconfirmed. Revoke all sessions in the bot.'));
+      }
+    }
+    await reload;
+  }
   form.addEventListener('submit',async event=>{
     event.preventDefault();if(busy||!session)return;
     if(!body.value.trim()&&!file.files[0]&&!fileId){message(words('Добавьте текст или вложение.','Add text or an attachment.'));return;}
@@ -141,7 +175,10 @@ export function initBoard(audio,music){
         if(upload.size>6*1024*1024)throw Error(words('Максимум 6 МБ на файл.','Maximum file size is 6 MB.'));
         feedback(words('Загружаем вложение…','Uploading attachment…'));
         if(session!==token)return;
-        const saved=await request('/api/admin/uploads?name='+encodeURIComponent(upload.name),{method:'POST',headers:{'Content-Type':upload.type||'application/zip'},body:upload},token);if(session!==token)return;draft.fileId=saved.id;fileId=saved.id;file.value='';fileStatus.textContent=saved.name;
+        // A raw body carries no filename. Do not put local names in URLs or server logs.
+        const saved=await request('/api/admin/uploads',{method:'POST',headers:{'Content-Type':upload.type||'application/zip'},body:upload},token);
+        if(session!==token)return;
+        draft.fileId=saved.id;fileId=saved.id;file.value='';fileStatus.textContent=words('Вложение сохранено','Attachment saved');
       }
       await request(postPath,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(draft)},token);
       if(session!==token)return;
@@ -167,10 +204,10 @@ export function initBoard(audio,music){
       ctx.drawImage(image,0,0,canvas.width,canvas.height);
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.87));
       if(!blob)throw Error(words('Не удалось подготовить фото.','Could not prepare photo.'));
-      return new File([blob],input.name.replace(/\.[^.]+$/,'')+(blob.type==='image/png'?'.png':'.jpg'),{type:blob.type});
+      return blob;
     }finally{URL.revokeObjectURL(url);}
   }
-  function open(){opener=document.activeElement;dialog.showModal();board.scrollTop=0;audio.play('paper');loadPosts();if(login)checkLogin();}
+  function open(){expireSession();opener=document.activeElement;dialog.showModal();board.scrollTop=0;audio.play('paper');loadPosts();if(login)checkLogin();}
   dialog.addEventListener('close',()=>{musicShelf?.stop();listRevision++;clearTimeout(pollTimer);audio.play('documentClose');stopViews.forEach(stop=>stop());stopViews=[];opener?.focus({preventScroll:true});});
   // User gestures only: background authentication polling stays quiet.
   board.addEventListener('click',event=>{
@@ -183,7 +220,7 @@ export function initBoard(audio,music){
   form.addEventListener('keydown',event=>{if(event.target.matches('textarea,input:not([type=checkbox]):not([type=file])')&&!event.ctrlKey&&!event.metaKey&&(event.key.length===1||event.key==='Backspace'))audio.play('key',{gain:.35});});
   document.addEventListener('visibilitychange' ,()=>{
     if(document.hidden)musicShelf?.stop();
-    else if(login&&dialog.open)checkLogin();
+    else if(!expireSession()&&login&&dialog.open)checkLogin();
   });
   window.addEventListener('pagehide',clearOwnerState);
   window.addEventListener('pageshow',event=>{if(event.persisted&&dialog.open)void loadPosts();});

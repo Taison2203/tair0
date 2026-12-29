@@ -22,14 +22,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Read public news feeds without Git credentials
+        run: python3 scripts/update-shift-news.py "$RUNNER_TEMP/shift-news.json"
       - name: Build and publish the latest issue
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          gh auth setup-git --hostname github.com
           issue="$RUNNER_TEMP/shift-news.json"
           worktree="$RUNNER_TEMP/news-feed"
-          python3 scripts/update-shift-news.py "$issue"
           git worktree add --detach "$worktree" HEAD
           if git ls-remote --exit-code --heads origin refs/heads/news-feed; then
             git -C "$worktree" fetch origin refs/heads/news-feed

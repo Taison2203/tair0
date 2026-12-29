@@ -3,3 +3,15 @@ node_modules/
 .env
 .env.*
 !.env.example
+.private/
+.codex-backups/
+*.sqlite*
+*.pem
+*.key
+*.p12
+*.pfx
+*.env
+*.bak
+*.log
+assets/ref/
+assets/img/photo.jpg

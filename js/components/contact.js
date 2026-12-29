@@ -2,7 +2,7 @@
 import { el, sleep, stepAnim } from '../core/dom.js?v=reception-20261119';
 import { bus } from '../core/bus.js?v=reception-20261119';
 import { CONTENT } from '../config/content.js?v=reception-20261119';
-import { apiFetch } from '../core/api.js?v=reception-20261119';
+import { apiFetch, telegramPass } from '../core/api.js?v=privacy-1';
 
 const STORAGE_KEY = 'inspector.feedback.v1';
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,7 +35,7 @@ export function initContact({ audio, makeStamp }) {
     const r = await apiFetch('/api/telegram/link', { method: 'POST', signal: AbortSignal.timeout(8000) });
     const data = await r.json();
     if (!r.ok) throw Object.assign(new Error(data.message || 'Не удалось получить пропуск.'), { status: r.status });
-    telegramLink.href = data.url;
+    telegramLink.href = telegramPass(data);
     telegramLink.textContent = 'ПОДТВЕРДИТЬ В TELEGRAM →';
     telegramLink.setAttribute('aria-disabled', 'false');
     linkExpires = Date.now() + (data.expiresIn - 10) * 1000;
@@ -146,7 +146,6 @@ export function initContact({ audio, makeStamp }) {
     if (busy || filed || !ready) return;
     const fields = Object.fromEntries(new FormData(form));
     const name = String(fields.name || '').trim();
-    const contact = String(fields.contact || '').trim();
     const message = String(fields.message || '').trim();
     const issues = [[form.elements.name, !name, 'Укажите имя или организацию.'],
       [form.elements.contact, !telegramLinked, 'Подтвердите контакт через Telegram-бота.'],
@@ -169,7 +168,7 @@ export function initContact({ audio, makeStamp }) {
     try {
       const response = await apiFetch(CONTENT.contact.endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, contact, message, purpose: fields.purpose, website: fields.website || '' }),
+        body: JSON.stringify({ name, message, purpose: fields.purpose, website: fields.website || '' }),
         signal: AbortSignal.timeout(20000),
       });
       const data = await response.json();

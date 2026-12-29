@@ -2,7 +2,7 @@
 import { el } from '../core/dom.js?v=reception-20261119';
 import { bus } from '../core/bus.js?v=reception-20261119';
 import { t } from '../core/i18n.js?v=reception-20261119';
-import { createReaction, observeView, refreshReactions, releaseReactions } from './reactions.js?v=reception-20261119';
+import { createReaction, observeView, refreshReactions, releaseReactions } from './reactions.js?v=privacy-1';
 
 const PHOTOS = [
   ['Портрет', 'Портрет инспектора на оливковом фоне'],

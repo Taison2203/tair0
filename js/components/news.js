@@ -1,7 +1,7 @@
 /** Read the latest publisher issue without blocking the handbook. */
 
 import { el } from '../core/dom.js?v=reception-20261119';
-import { apiFetch } from '../core/api.js?v=reception-20261119';
+import { apiFetch } from '../core/api.js?v=privacy-1';
 import { getLocale } from '../core/i18n.js?v=reception-20261119';
 
 const REFRESH_MS = 15 * 60 * 1000;
@@ -11,6 +11,9 @@ const PUBLISHED_ISSUE = 'https://raw.githubusercontent.com/Taison2203/tair0/news
 async function readIssue(force) {
   const options = () => ({
     headers: { Accept: 'application/json' },
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    redirect: 'error',
     cache: 'no-store',
     signal: AbortSignal.timeout?.(4500),
   });
@@ -44,7 +47,8 @@ function readableItems(items) {
     if (!item || typeof item.title !== 'string' || !Number.isFinite(Date.parse(item.publishedAt))) return false;
     try {
       const url = new URL(item.href);
-      return url.protocol === 'https:' && ['news.google.com', 'tengrinews.kz', 'euronews.com'].some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain));
+      return url.protocol === 'https:' && !url.username && !url.password && !url.port &&
+        ['news.google.com', 'tengrinews.kz', 'euronews.com'].some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain));
     } catch { return false; }
   }).slice(0, 8);
 }

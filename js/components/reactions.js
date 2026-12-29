@@ -1,5 +1,5 @@
 /** Shared counters, explicit like state, and account confirmation through the existing bot. */
-import { apiFetch } from '../core/api.js?v=reception-20261119';
+import { apiFetch, telegramPass } from '../core/api.js?v=privacy-1';
 import { getLanguage } from '../core/i18n.js?v=reception-20261119';
 const words=(ru,en)=>getLanguage()==='en'?en:ru;
 const states=new Map(),queued=new Set(),viewed=new Set(),disposers=new WeakMap();let batchTimer,audio,linked=false,login,loginTimer,activeIntent=null,returnFocus;
@@ -77,7 +77,7 @@ async function showLogin(target,opener){
  try{
    const data=await call('/api/telegram/link',{method:'POST'});
    if(activeIntent!==intent||!ui.dialog.open)return;
-   ui.link.href=data.url;ui.link.hidden=false;ui.check.disabled=false;intent.deadline=Date.now()+data.expiresIn*1000;
+   ui.link.href=telegramPass(data);ui.link.hidden=false;ui.check.disabled=false;intent.deadline=Date.now()+data.expiresIn*1000;
    ui.text.textContent=words('Откройте бота, нажмите «Старт» и подтвердите привязку.','Open the bot, press Start and confirm the link.');loginTimer=setTimeout(checkLogin,5000);
  }catch(e){if(activeIntent===intent&&ui.dialog.open)retryPass(e.message);}
 }
