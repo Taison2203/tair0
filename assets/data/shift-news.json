@@ -1,6 +1,30 @@
 {
-  "checkedAt": "2026-12-30T18:02:13.128523+00:00",
+  "checkedAt": "2026-12-30T23:35:20.392575+00:00",
   "items": [
+    {
+      "title": "Жители Костаная пожаловались на смог и запах гари, экологи нашли причину",
+      "href": "https://tengrinews.kz/kazakhstan_news/jiteli-kostanaya-pojalovalis-smog-zapah-gari-ekologi-nashli-616422/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2026-12-30T21:39:00+00:00"
+    },
+    {
+      "title": "Мутная, с резким запахом: жители Сатпаева возмущены качеством горячей воды",
+      "href": "https://tengrinews.kz/kazakhstan_news/mutnaya-rezkim-zapahom-jiteli-satpaeva-vozmuschenyi-616421/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2026-12-30T20:40:00+00:00"
+    },
+    {
+      "title": "Заплатили миллионы, но не попали в Мекку: казахстанцы заявили об обмане турфирмы",
+      "href": "https://tengrinews.kz/kazakhstan_news/zaplatili-millionyi-ne-popali-mekku-kazahstantsyi-zayavili-616419/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2026-12-30T18:38:45+00:00"
+    },
     {
       "title": "Метель, туман и гололёд: “Казгидромет“ предупредил жителей 16 областей и Шымкента",
       "href": "https://tengrinews.kz/kazakhstan_news/metel-tuman-golold-kazgidromet-predupredil-jiteley-16-616415/",
@@ -10,44 +34,20 @@
       "publishedAt": "2026-12-30T16:57:15+00:00"
     },
     {
-      "title": "Гибель 19-летнего юноши в Алматинской области: полиция задержала подозреваемых",
-      "href": "https://tengrinews.kz/kazakhstan_news/gibel-19-letnego-yunoshi-almatinskoy-oblasti-politsiya-616417/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-12-30T16:08:25+00:00"
-    },
-    {
-      "title": "Песни, герои и праздник до глубокой ночи: что покажет Jibek Joly 31 декабря",
-      "href": "https://tengrinews.kz/kazakhstan_news/pesni-geroi-prazdnik-glubokoy-nochi-pokajet-jibek-joly-31-616414/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-12-30T15:13:04+00:00"
-    },
-    {
-      "title": "Заявление депутата о президентских выборах прокомментировали в Акорде",
-      "href": "https://tengrinews.kz/kazakhstan_news/zayavlenie-deputata-prezidentskih-vyiborah-prokommentirovali-616416/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-12-30T15:10:45+00:00"
-    },
-    {
-      "title": "В Рио-де-Жанейро масштабные отключения электроэнергии в 40-градусную жару",
-      "href": "https://ru.euronews.com/2026/12/30/rio-de-janeiro-heat-wave",
+      "title": "Обрушение дома в Леверкузене: спасатели разбирают завалы, погибли восемь",
+      "href": "https://ru.euronews.com/video/2026/12/31/leverkusen-building-collapse-crews-clear-debris-after-eight-killed",
       "category": "МИР · EURONEWS",
       "source": "EURONEWS",
       "region": "world",
-      "publishedAt": "2026-12-30T17:57:38+00:00"
+      "publishedAt": "2026-12-30T23:14:59+00:00"
     },
     {
-      "title": "Узбекистан открыл в Афганистане исламский образовательный комплекс",
-      "href": "https://ru.euronews.com/2026/12/30/uzbekistan-opens-islamic-education-complex-in-afghanistan",
+      "title": "Сильный зимний шторм вызвал наводнения в северной Калифорнии",
+      "href": "https://ru.euronews.com/video/2026/12/30/powerful-winter-storm-causes-flooding-across-northern-california",
       "category": "МИР · EURONEWS",
       "source": "EURONEWS",
       "region": "world",
-      "publishedAt": "2026-12-30T17:47:17+00:00"
+      "publishedAt": "2026-12-30T22:13:57+00:00"
     }
   ],
   "live": true,
