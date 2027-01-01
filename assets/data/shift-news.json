@@ -1,6 +1,22 @@
 {
-  "checkedAt": "2026-12-31T19:52:37.741650+00:00",
+  "checkedAt": "2027-01-01T01:22:41.986396+00:00",
   "items": [
+    {
+      "title": "Комфортно по-зимнему: какой будет погода в Казахстане в первый день 2027 года",
+      "href": "https://tengrinews.kz/kazakhstan_news/komfortno-po-zimnemu-budet-pogoda-kazahstane-pervyiy-den-616491/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2027-01-01T00:35:00+00:00"
+    },
+    {
+      "title": "Пожар в новогоднюю ночь в одном из кафе Шымкента попал на видео",
+      "href": "https://tengrinews.kz/kazakhstan_news/pojar-novogodnyuyu-noch-odnom-kafe-shyimkenta-popal-video-616496/",
+      "category": "КАЗАХСТАН · TENGRINEWS",
+      "source": "TENGRINEWS",
+      "region": "kz",
+      "publishedAt": "2027-01-01T00:26:45+00:00"
+    },
     {
       "title": "Касым-Жомарт Токаев поздравил казахстанцев с Новым годом",
       "href": "https://tengrinews.kz/kazakhstan_news/kasyim-jomart-tokaev-pozdravil-kazahstantsev-s-novyim-godom-616483/",
@@ -18,20 +34,12 @@
       "publishedAt": "2026-12-31T18:45:00+00:00"
     },
     {
-      "title": "Где уже наступил Новый год и где его встретят последними",
-      "href": "https://tengrinews.kz/curious/gde-uje-nastupil-novyiy-god-i-gde-ego-vstretyat-poslednimi-616487/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-12-31T17:46:00+00:00"
-    },
-    {
-      "title": "На три дня закрыли участок автодороги в области Жетісу",
-      "href": "https://tengrinews.kz/autonews/na-tri-dnya-zakryili-uchastok-avtodorogi-v-oblasti-jetsu-616481/",
-      "category": "КАЗАХСТАН · TENGRINEWS",
-      "source": "TENGRINEWS",
-      "region": "kz",
-      "publishedAt": "2026-12-31T16:50:00+00:00"
+      "title": "Гонконг встретил 2027‑й рекордным новогодним фейерверком над Викторией",
+      "href": "https://ru.euronews.com/video/2026/12/31/hong-kong-welcomes-2027-with-its-largest-ever-fireworks-show",
+      "category": "МИР · EURONEWS",
+      "source": "EURONEWS",
+      "region": "world",
+      "publishedAt": "2026-12-31T20:00:30+00:00"
     },
     {
       "title": "Склеп капуцинов в Риме: влажность и метро вызывают опасения за искусство из человеческих костей",
@@ -40,14 +48,6 @@
       "source": "EURONEWS",
       "region": "world",
       "publishedAt": "2026-12-31T18:31:05+00:00"
-    },
-    {
-      "title": "Япония встретила 2027 год буддийскими обрядами и ударами храмовых колоколов",
-      "href": "https://ru.euronews.com/video/2026/12/31/japan-marks-the-arrival-of-2027-with-ancient-buddhist-traditions",
-      "category": "МИР · EURONEWS",
-      "source": "EURONEWS",
-      "region": "world",
-      "publishedAt": "2026-12-31T18:28:28+00:00"
     }
   ],
   "live": true,
